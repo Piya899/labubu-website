@@ -38,7 +38,7 @@ footer{background:#1a1423;color:#fff4e6;padding:50px 5%}.foot{max-width:1400px;m
 <ul class="links" id="links"><li><a href="#collection">Collection</a></li><li><a href="#spotlight">Spotlight</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#about">About</a></li></ul>
 <button class="shop" onclick="location.href='#collection'">Shop Now</button><button class="menu" id="menu">☰</button>
 </nav>
-
+items.forEach((x,i)=>grid.innerHTML+=`<article class="card"><img src="${x[0]}" alt="${x[1]}"><div class="body"><div class="series">${x[2]}</div><h3>${x[1]}</h3><div class="meta"><span class="price">${x[3]}</span><span>Ed. ${String(i+1).padStart(2,'0')} / 500</span></div></div></article>`);
 <section class="hero">
 <div><span class="eyebrow">● Pop Mart · The Monsters Series</span><h1>Meet <em>Labubu,</em><br>the little<br>monster.</h1><p class="desc">A collector's dream of whimsical figures, each one crafted with playful mischief and a story to tell. Explore the little monsters and their colorful adventures.</p><div class="actions"><button class="btn" onclick="document.getElementById('collection').scrollIntoView()">Explore Collection →</button><button class="btn ghost" onclick="document.getElementById('gallery').scrollIntoView()">View Gallery</button></div><div class="stats"><div><strong>09</strong><small>Editions</small></div><div><strong>120k+</strong><small>Collectors</small></div><div><strong>4.9★</strong><small>Rating</small></div></div></div>
 <div class="visual"><span class="tag t1">New Drop</span><span class="tag t2">Limited</span><span class="tag t3">Hot 🔥</span><div class="photo p1"><img src="images/labubu1.jpg"></div><div class="photo p2"><img src="images/labubu4.jpg"></div><div class="photo p3"><img src="images/labubu5.jpg"></div></div>
@@ -63,9 +63,11 @@ const items=[
 ['labubu1.jpg','Crimson Crew','Collab Series','$48'],['labubu2.jpg','Kitchen Maestro','Chef Series','$52'],['labubu3.jpg','Bakery Master','MADICI Series','$54'],
 ['labubu4.jpg','Rain Dance','Weather Series','$46'],['labubu5.jpg','Wizarding Tales','Magic Series','$58'],['labubu6.jpg','Merry-Go-Round','The Monsters','$62'],
 ['labubu7.jpg','Coffee Rider','Collab Series','$50'],['labubu8.jpg','Festival Glow','Lunar Series','$56'],['labubu9.jpg','Harvest Night','Halloween Series','$60']];
-items.forEach((x,i)=>grid.innerHTML+=`<article class="card"><img src="images/${x[0]}" alt="${x[1]}"><div class="body"><div class="series">${x[2]}</div><h3>${x[1]}</h3><div class="meta"><span class="price">${x[3]}</span><span>Ed. ${String(i+1).padStart(2,'0')} / 500</span></div></div></article>`);
+
+  
 const gallery=[['labubu6.jpg','big'],['labubu4.jpg','tall'],['labubu8.jpg',''],['labubu1.jpg',''],['labubu9.jpg','wide'],['labubu3.jpg','tall'],['labubu2.jpg',''],['labubu7.jpg',''],['labubu5.jpg','wide']];
-gallery.forEach(x=>galleryGrid.innerHTML+=`<div class="${x[1]}"><img src="images/${x[0]}"></div>`);
+
+ gallery.forEach(x=>galleryGrid.innerHTML+=`<div class="${x[1]}"><img src="${x[0]}"></div>`);
 addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30));
 menu.onclick=()=>links.classList.toggle('open');
 document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
